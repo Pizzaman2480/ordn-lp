@@ -34,7 +34,7 @@ GitHub公開対象外:
 ## 残タスク
 - [x] 画像6枚をGPT生成 → assets/ へ差し替え（`index.html` はPNG参照に変更済み）
 - [ ] デモ動画スロット（`#demo`）にYouTube/Loom埋め込み
-- [ ] フォーム本番接続（`api/contact.js` からWeb3Formsへ送信。Vercel環境変数 `WEB3FORMS_ACCESS_KEY` の設定が必要）
+- [x] フォーム本番接続（Web3Formsへ直接送信）
 - [ ] 屋号 ORDN 最終確定の確認 / `ordn.jp` ドメイン・メール開設
 - [ ] サーバーへアップ
 
@@ -58,16 +58,15 @@ GitHub公開対象外:
 Notionパートナー枠は `index.html` 内の `showNotionPartner` を `true` にすると表示できます。正式化までは `false` のまま運用します。
 
 ## 問い合わせフォーム
-フォームはVercelのServerless Function `api/contact.js` を経由してWeb3Formsへ送信します。
+フォームはWeb3Formsへ直接送信します。Web3FormsのAccess Keyはpublic keyとして扱われるため、フォーム内のhidden inputに設定しています。
 
-本番化に必要な設定:
+送信先メール:
 
-1. Web3Formsで受信先メールアドレス用のAccess Keyを取得
-2. Vercel Project Settings → Environment Variables に以下を追加
-   - Name: `WEB3FORMS_ACCESS_KEY`
-   - Value: Web3Formsで発行されたAccess Key
-   - Environment: Production
-3. Vercelで再デプロイ
-4. `ordn.jp` のフォームからテスト送信
+- `info@ordn.jp`
 
-環境変数が未設定の場合、フォームは「送信設定が未完了」と表示して送信を止めます。
+設定変更時:
+
+1. Web3Forms側で受信先メールアドレスとドメインを確認
+2. `index.html` の `access_key` hidden inputを必要に応じて更新
+3. GitHubへpush
+4. Vercelの自動デプロイ後、`ordn.jp` のフォームからテスト送信
