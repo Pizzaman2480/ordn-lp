@@ -403,6 +403,7 @@ details p{padding:0 0 24px;font-size:14px;color:var(--ink-soft)}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);background:#fff}
 .field textarea{min-height:110px;resize:vertical}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-hp{position:absolute;left:-9999px;opacity:0;pointer-events:none}
 .privacy-check{
   display:flex;align-items:center;gap:14px;font-size:14px;font-weight:700;color:var(--ink);
 }
@@ -419,6 +420,13 @@ details p{padding:0 0 24px;font-size:14px;color:var(--ink-soft)}
   border:1px solid var(--accent);border-radius:999px;padding:16px;cursor:pointer;transition:.2s;font-family:inherit;width:100%;
 }
 .btn-submit:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn-submit:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.form-status{
+  display:none;border-radius:16px;padding:12px 14px;font-size:13.5px;font-weight:700;line-height:1.7;
+}
+.form-status.is-visible{display:block}
+.form-status.success{background:#eef8f1;color:#176b3a;border:1px solid #bfe5cc}
+.form-status.error{background:#fff0f0;color:#b3261e;border:1px solid #f1c2c0}
 .privacy-dialog{
   position:fixed;inset:0;z-index:1000;display:none;place-items:center;
   padding:24px;background:rgba(37,40,44,.36);backdrop-filter:blur(3px);
@@ -742,16 +750,19 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line);background:#fff}
     <h2 class="reveal">お問い合わせ</h2>
     <p class="section-lead reveal delay-1">ご相談やご質問は、こちらのフォームよりお気軽にお問い合わせください。担当者より折り返しご連絡いたします。</p>
     <div class="contact-grid">
-      <form class="form reveal delay-1" onsubmit="event.preventDefault();alert('（デモ）送信機能は本番環境で接続します');">
+      <form class="form reveal delay-1" data-contact-form>
+        <input type="hidden" name="subject" value="ORDN LPからのお問い合わせ">
+        <input type="hidden" name="from_name" value="ORDN LP">
+        <label class="form-hp">送信しないでください<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
         <div class="form-row">
-          <div class="field"><label>会社名<span class="required">*</span></label><input type="text" placeholder="株式会社〇〇" required></div>
-          <div class="field"><label>お名前<span class="required">*</span></label><input type="text" placeholder="山田 太郎" required></div>
+          <div class="field"><label>会社名<span class="required">*</span></label><input type="text" name="company" placeholder="株式会社〇〇" autocomplete="organization" required></div>
+          <div class="field"><label>お名前<span class="required">*</span></label><input type="text" name="name" placeholder="山田 太郎" autocomplete="name" required></div>
         </div>
-        <div class="field"><label>メールアドレス<span class="required">*</span></label><input type="email" placeholder="you@company.jp" required></div>
-        <div class="field"><label>電話番号<span class="required">*</span></label><input type="tel" placeholder="090-0000-0000" required></div>
+        <div class="field"><label>メールアドレス<span class="required">*</span></label><input type="email" name="email" placeholder="you@company.jp" autocomplete="email" required></div>
+        <div class="field"><label>電話番号<span class="required">*</span></label><input type="tel" name="phone" placeholder="090-0000-0000" autocomplete="tel" required></div>
         <div class="field">
           <label>従業員数<span class="required">*</span></label>
-          <select required>
+          <select name="employees" required>
             <option value="" selected disabled>選択してください</option>
             <option>1〜10名</option>
             <option>11〜50名</option>
@@ -759,11 +770,12 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line);background:#fff}
             <option>201名以上</option>
           </select>
         </div>
-        <div class="field"><label>ご相談内容<span class="required">*</span></label><textarea placeholder="現状の課題や、お聞きしたいことを教えてください。" required></textarea></div>
+        <div class="field"><label>ご相談内容<span class="required">*</span></label><textarea name="message" placeholder="現状の課題や、お聞きしたいことを教えてください。" required></textarea></div>
         <div class="privacy-check">
-          <input id="privacy-consent" type="checkbox" required>
+          <input id="privacy-consent" type="checkbox" name="privacy_consent" value="同意済み" required>
           <label for="privacy-consent"><a href="#privacy-dialog" class="privacy-open" data-privacy-open>個人情報の取り扱い</a> に同意する<span class="required">*</span></label>
         </div>
+        <div class="form-status" data-contact-status aria-live="polite"></div>
         <button type="submit" class="btn-submit">送信</button>
       </form>
     </div>
@@ -925,6 +937,51 @@ function animateScroll(){
 }
 animateScroll();
 window.addEventListener('scroll', animateScroll, {passive:true});
+
+const contactForm = document.querySelector('[data-contact-form]');
+const contactStatus = document.querySelector('[data-contact-status]');
+
+if(contactForm && contactStatus){
+  const submitButton = contactForm.querySelector('.btn-submit');
+  const showContactStatus = (type, message)=>{
+    contactStatus.className = `form-status is-visible ${type}`;
+    contactStatus.textContent = message;
+  };
+
+  contactForm.addEventListener('submit', async (event)=>{
+    event.preventDefault();
+    if(!contactForm.reportValidity()) return;
+
+    const originalText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = '送信中';
+    contactStatus.className = 'form-status';
+    contactStatus.textContent = '';
+
+    try{
+      const formData = new FormData(contactForm);
+      const payload = Object.fromEntries(formData.entries());
+      const response = await fetch('/api/contact', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload)
+      });
+      const result = await response.json().catch(()=>({}));
+
+      if(!response.ok || !result.success){
+        throw new Error(result.message || '送信できませんでした。時間をおいて再度お試しください。');
+      }
+
+      contactForm.reset();
+      showContactStatus('success', '送信しました。内容を確認のうえ、担当者より折り返しご連絡いたします。');
+    }catch(error){
+      showContactStatus('error', error.message || '送信できませんでした。時間をおいて再度お試しください。');
+    }finally{
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
+  });
+}
 
 const privacyDialog = document.querySelector('#privacy-dialog');
 const privacyOpen = document.querySelector('[data-privacy-open]');
