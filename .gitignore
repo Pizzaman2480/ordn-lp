@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+AGENTS.md
+
+# Local-only assets
+assets/*.svg
+assets/hero.png
+assets/profile-photo*.png
+assets/portrait.*
+
+# Enable after the official Notion partner listing is ready.
+assets/notion-consulting-partner.png
