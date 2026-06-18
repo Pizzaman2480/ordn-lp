@@ -75,6 +75,21 @@ module.exports = async function handler(request, response){
     access_key: accessKey,
     subject: text(body.subject) || 'ORDN LPからのお問い合わせ',
     from_name: text(body.from_name) || 'ORDN LP',
+    name: text(body.name),
+    email: text(body.email),
+    phone: text(body.phone),
+    message: [
+      `会社名: ${text(body.company)}`,
+      `お名前: ${text(body.name)}`,
+      `メールアドレス: ${text(body.email)}`,
+      `電話番号: ${text(body.phone)}`,
+      `従業員数: ${text(body.employees)}`,
+      '',
+      'ご相談内容:',
+      text(body.message),
+    ].join('\n'),
+    company: text(body.company),
+    employees: text(body.employees),
     '会社名': text(body.company),
     'お名前': text(body.name),
     'メールアドレス': text(body.email),
@@ -98,7 +113,7 @@ module.exports = async function handler(request, response){
     if(!web3formsResponse.ok || result.success === false){
       return sendJson(response, 502, {
         success: false,
-        message: '送信できませんでした。時間をおいて再度お試しください。',
+        message: result.message || '送信できませんでした。時間をおいて再度お試しください。',
       });
     }
 
