@@ -353,24 +353,40 @@ header{
 
 /* ===== plans ===== */
 .plans{background:var(--paper)}
-.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.plan-group{margin-top:44px}
+.plan-group + .plan-group{margin-top:58px}
+.plan-group-title{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px}
+.plan-group-title h3{font-size:clamp(22px,3vw,32px);font-weight:900;line-height:1.35}
+.plan-group-title p{font-size:13.5px;color:var(--ink-soft);max-width:520px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:0}
 .plan-card{
-  border:1px solid var(--line);padding:32px 28px;background:#fff;display:flex;flex-direction:column;position:relative;border-radius:var(--radius);
+  border:1px solid var(--line);padding:32px 28px;background:#fff;display:flex;flex-direction:column;position:relative;border-radius:var(--radius);transition:.25s ease;
 }
-.plan-card.featured{border-color:var(--line);box-shadow:none}
+.plan-card.featured{border-color:rgba(60,125,240,.56);box-shadow:0 26px 70px rgba(60,125,240,.14);transform:translateY(-8px)}
 .plan-badge{
-  position:absolute;top:-14px;left:24px;background:var(--ink);color:#fff;
-  border:1px solid var(--ink);font-size:10px;font-weight:900;letter-spacing:.14em;padding:5px 12px;border-radius:999px;
+  position:absolute;top:-14px;left:24px;background:var(--accent);color:#fff;
+  border:1px solid var(--accent);font-size:10px;font-weight:900;letter-spacing:.14em;padding:5px 12px;border-radius:999px;
 }
 .plan-type{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:900;margin-bottom:12px}
 .plan-card h3{font-size:21px;font-weight:900;margin-bottom:10px}
+.plan-price{font-family:'Inter','Noto Sans JP',sans-serif;font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.1;margin:4px 0 14px}
+.plan-price .yen{font-size:.52em;margin-left:3px}
+.plan-price .suffix{font-size:.42em;color:var(--ink-soft);font-weight:800;margin-left:4px}
 .plan-desc{font-size:13.5px;color:var(--ink-soft);margin-bottom:24px;min-height:76px}
 .plan-card ul{list-style:none;display:grid;gap:10px;margin-bottom:30px;flex:1}
 .plan-card li{font-size:13.5px;color:var(--ink-soft);padding-left:18px;position:relative}
 .plan-card li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:8px;background:var(--accent)}
+.plan-note{font-size:12.5px;color:var(--ink-faint);margin-top:16px}
 .plan-cta{margin-top:auto}
 .plan-cta .btn{padding-inline:20px}
-@media(max-width:900px){.plan-grid{grid-template-columns:1fr}.plan-desc{min-height:auto}}
+.support-plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:900px){
+  .plan-grid,.support-plan-grid{grid-template-columns:1fr}
+  .plan-card.featured{transform:none}
+  .plan-desc{min-height:auto}
+  .plan-group-title{display:block}
+  .plan-group-title p{margin-top:10px}
+}
 
 /* ===== demo / cases ===== */
 .demo{background:var(--paper-cool)}
@@ -540,6 +556,7 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line);background:#fff}
     <nav class="nav-links">
       <a href="#support" class="nav-item">サービス</a>
       <a href="#cases" class="nav-item">実績</a>
+      <a href="#process" class="nav-item">導入の流れ</a>
       <a href="#plans" class="nav-item">プラン</a>
       <a href="#faq" class="nav-item">よくある質問</a>
     </nav>
@@ -665,54 +682,6 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line);background:#fff}
   </div>
 </section>
 
-<!-- ===== PLANS ===== -->
-<section class="plans" id="plans">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-title">
-        <div class="eyebrow en reveal">PLAN</div>
-        <h2 class="reveal">プラン</h2>
-      </div>
-    </div>
-    <div class="plan-grid">
-      <div class="plan-card reveal">
-        <div class="plan-type en">TEMPLATE</div>
-        <h3>Notionテンプレート</h3>
-        <p class="plan-desc">まずは自分たちで試したい方に。実務から生まれたテンプレートから始められます。</p>
-        <ul>
-          <li>顧客管理・案件管理などの実務用テンプレート</li>
-          <li>導入手順のガイド付き</li>
-          <li>自社用にカスタマイズ可能</li>
-        </ul>
-        <div class="plan-cta"><a href="#contact" class="btn ghost" style="width:100%">相談する</a></div>
-      </div>
-      <div class="plan-card reveal delay-1">
-        <div class="plan-type en">FULL SUPPORT</div>
-        <h3>導入支援プラン</h3>
-        <p class="plan-desc">情報設計から構築・研修・定着まで。現場で使い続けられる状態をつくります。</p>
-        <ul>
-          <li>現状ヒアリング・業務の棚卸し</li>
-          <li>情報設計とNotion環境構築</li>
-          <li>操作研修・運用ルールの整備</li>
-          <li>導入後1ヶ月のQ&amp;Aサポート付き</li>
-        </ul>
-        <div class="plan-cta"><a href="#contact" class="btn accent" style="width:100%">見積もり相談</a></div>
-      </div>
-      <div class="plan-card reveal delay-2">
-        <div class="plan-type en">FLEXIBLE</div>
-        <h3>柔軟サポート</h3>
-        <p class="plan-desc">研修のみ、再設計のみ、月次伴走など。必要な範囲に絞って伴走します。</p>
-        <ul>
-          <li>社内研修のみの単発実施</li>
-          <li>月次の運用伴走サポート</li>
-          <li>導入済みNotionの再設計・整理</li>
-        </ul>
-        <div class="plan-cta"><a href="#contact" class="btn ghost" style="width:100%">相談する</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ===== PROCESS ===== -->
 <section class="process" id="process">
   <div class="container">
@@ -737,6 +706,100 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line);background:#fff}
         <div class="label en">STEP 3</div>
         <h3>運用定着</h3>
         <p>メンバーへの共有、使い方の調整、改善点の反映を行い、現場で使い続けられる状態に整えます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLANS ===== -->
+<section class="plans" id="plans">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="eyebrow en reveal">PLAN</div>
+        <h2 class="reveal">プラン</h2>
+      </div>
+    </div>
+    <div class="plan-group">
+      <div class="plan-group-title reveal">
+        <h3>初期導入</h3>
+        <p>まず試す、設計だけ依頼する、構築から定着まで任せる。状況に合わせて必要な範囲から始められます。</p>
+      </div>
+      <div class="plan-grid">
+        <div class="plan-card reveal">
+          <div class="plan-type en">TEMPLATE</div>
+          <h3>テンプレート配布</h3>
+          <div class="plan-price en">FREE</div>
+          <p class="plan-desc">まずは自分たちで試したい方に。実務から生まれたテンプレートから始められます。</p>
+          <ul>
+            <li>顧客管理・案件管理などの実務用テンプレート</li>
+            <li>導入手順のガイド付き</li>
+            <li>自社用にカスタマイズ可能</li>
+          </ul>
+          <div class="plan-cta"><a href="#contact" class="btn ghost" style="width:100%">相談する</a></div>
+        </div>
+        <div class="plan-card reveal delay-1">
+          <div class="plan-type en">LIGHT PLAN</div>
+          <h3>ライトプラン</h3>
+          <div class="plan-price en">150,000<span class="yen">円</span><span class="suffix">〜300,000円</span></div>
+          <p class="plan-desc">Notion設計のみ。業務と情報の置き場を整理し、構成の土台をつくります。</p>
+          <ul>
+            <li>現状ヒアリング・業務の棚卸し</li>
+            <li>ページ構成・データベース設計</li>
+            <li>運用ルールの設計</li>
+            <li>Notion構築前の設計資料作成</li>
+          </ul>
+          <div class="plan-cta"><a href="#contact" class="btn ghost" style="width:100%">相談する</a></div>
+        </div>
+        <div class="plan-card featured reveal delay-2">
+          <div class="plan-badge en">MAIN PLAN</div>
+          <div class="plan-type en">FULL PLAN</div>
+          <h3>フルプラン</h3>
+          <div class="plan-price en">300,000<span class="yen">円</span><span class="suffix">〜</span></div>
+          <p class="plan-desc">Notion設計・構築・初期オンボーディングまで。外部ツール連携も含めて業務の流れを整えます。</p>
+          <ul>
+            <li>情報設計とNotion環境構築</li>
+            <li>操作研修・運用ルールの整備</li>
+            <li>Slack / GAS / LINE など外部ツール連携</li>
+            <li>導入後1ヶ月のQ&amp;Aサポート付き</li>
+          </ul>
+          <div class="plan-cta"><a href="#contact" class="btn accent" style="width:100%">見積もり相談</a></div>
+        </div>
+      </div>
+      <p class="plan-note reveal">料金は支援範囲、構築規模、外部ツール連携の有無によって変動します。</p>
+    </div>
+
+    <div class="plan-group">
+      <div class="plan-group-title reveal">
+        <h3>導入後サポート</h3>
+        <p>導入後の小さな改善、追加実装、AI活用まで。運用が止まらないよう月額で伴走します。</p>
+      </div>
+      <div class="support-plan-grid">
+        <div class="plan-card reveal">
+          <div class="plan-type en">MONTHLY LIGHT</div>
+          <h3>ライトサポート</h3>
+          <div class="plan-price en">15,000<span class="yen">円</span><span class="suffix">/月</span></div>
+          <p class="plan-desc">日々の運用で出てくる軽微な改修やQ&amp;Aに対応します。</p>
+          <ul>
+            <li>軽微な改修</li>
+            <li>Notion運用に関するQ&amp;A</li>
+            <li>使い方・整理方針の相談</li>
+          </ul>
+          <div class="plan-cta"><a href="#contact" class="btn ghost" style="width:100%">相談する</a></div>
+        </div>
+        <div class="plan-card reveal delay-1">
+          <div class="plan-type en">MONTHLY STANDARD</div>
+          <h3>スタンダードサポート</h3>
+          <div class="plan-price en">50,000<span class="yen">円</span><span class="suffix">/月</span></div>
+          <p class="plan-desc">Notion改善に加え、AI自動化や新しい業務のNotion化まで継続的に支援します。</p>
+          <ul>
+            <li>軽微な改修・Q&amp;A</li>
+            <li>AI自動化の追加実装</li>
+            <li>エージェントのプロンプト改善</li>
+            <li>新規業務のNotion化</li>
+          </ul>
+          <div class="plan-cta"><a href="#contact" class="btn accent" style="width:100%">相談する</a></div>
+        </div>
       </div>
     </div>
   </div>
@@ -924,8 +987,8 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line);background:#fff}
         <div class="footer-links">
           <a href="#support">サービス</a>
           <a href="#cases">実績</a>
-          <a href="#plans">プラン</a>
           <a href="#process">導入の流れ</a>
+          <a href="#plans">プラン</a>
           <a href="#faq">よくある質問</a>
           <a href="#contact">お問い合わせ</a>
         </div>
