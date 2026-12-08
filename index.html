@@ -418,7 +418,12 @@ header{
 
 /* ===== message / company ===== */
 .message{background:var(--paper-cool)}
-.message-grid{max-width:880px;margin-top:44px}
+.message-grid{display:grid;grid-template-columns:minmax(160px,230px) minmax(0,1fr);gap:clamp(24px,4vw,54px);align-items:start;margin-top:44px}
+.message-portrait{display:block;width:100%;height:auto;border-radius:12px}
+@media(max-width:640px){
+  .message-grid{grid-template-columns:1fr;gap:24px}
+  .message-portrait{width:min(55%,200px)}
+}
 .message-body p{font-size:15px;color:var(--ink-soft);margin-bottom:18px}
 .message-body p b{color:var(--ink)}
 .ordn-note{
@@ -815,6 +820,7 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line);background:#fff}
       </div>
     </div>
     <div class="message-grid">
+      <img class="message-portrait" src="/assets/naomichi-nishihama-202612.jpg" alt="ORDN代表の西濱直道" width="852" height="1136" loading="lazy" decoding="async">
       <div class="message-body reveal delay-1">
         <p>前職で痛感したのは、<b>情報管理の乱れが、すべての社員の時間を静かに奪っている</b>ということでした。ビジネスパーソンは必要な情報を探すだけで、1日平均13〜30分、年間で約54〜150時間も費やしていると言われています。</p>
         <p>資料を探す時間、確認の往復、担当者に聞かないと分からない業務。その小さな摩擦を減らすために、Notionで情報の置き場と業務の流れを整えてきました。ORDNでは、導入したNotionが現場で機能し、チームが迷わず動ける状態まで整えることを大切にしています。</p>
